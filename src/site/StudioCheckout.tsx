@@ -45,10 +45,7 @@ export function StudioCheckoutButton({
       </button>
       {note ? (
         <span role="alert" className="text-[0.85rem] text-[#a3261b]">
-          {note}{" "}
-          <a href="/book?service=design-studio" className="underline">
-            Request a consultation
-          </a>
+          {note}
         </span>
       ) : null}
     </span>

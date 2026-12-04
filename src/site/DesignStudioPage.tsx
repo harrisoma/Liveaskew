@@ -197,9 +197,6 @@ export function DesignStudioPage() {
               <a href="#process" className="la-btn la-btn-dark">
                 Explore the process <ArrowDown size={18} aria-hidden />
               </a>
-              <a href="/book?service=design-studio" className="la-btn lac-btn-outline">
-                Start a design project
-              </a>
             </div>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Studio at a glance">
               {["5 stages", "Sketch to sample", "Real fittings", "Human-approved"].map((item) => (

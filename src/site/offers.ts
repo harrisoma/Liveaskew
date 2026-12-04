@@ -77,7 +77,7 @@ export const OFFERS: Offer[] = [
     price: "$199",
     priceNote: "per month",
     cta: "Start the Design Studio",
-    href: "/book?service=design-studio",
+    href: "/design-studio",
     // Draft for Bianca to review before launch.
     includes: [
       "Ongoing design requests: apparel, prints, merch and brand visuals",
