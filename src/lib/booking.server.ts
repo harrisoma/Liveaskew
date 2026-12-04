@@ -136,3 +136,89 @@ export function inquiryRow(request: BookingRequest) {
     what_she_needs: `[${serviceLabel(request.service)}] ${request.message}`.slice(0, 5000),
   };
 }
+
+/** How many times a stored inquiry is re-sent to the booking webhook before it is left for a person. */
+export const MAX_DELIVERY_ATTEMPTS = 20;
+
+export type DeliveryUpdate = {
+  delivery_status: "pending" | "sent" | "failed";
+  delivery_attempts: number;
+  delivered_at: string | null;
+  last_delivery_error: string | null;
+};
+
+/**
+ * The stored row's delivery state after one send attempt. Nothing is counted as an attempt when
+ * the webhook is not configured yet: the inquiry stays pending until it is.
+ */
+export function deliveryUpdate(
+  outcome: "sent" | "not_configured" | "failed",
+  previousAttempts: number,
+  now = new Date(),
+): DeliveryUpdate {
+  if (outcome === "sent") {
+    return {
+      delivery_status: "sent",
+      delivery_attempts: previousAttempts + 1,
+      delivered_at: now.toISOString(),
+      last_delivery_error: null,
+    };
+  }
+  if (outcome === "not_configured") {
+    return {
+      delivery_status: "pending",
+      delivery_attempts: previousAttempts,
+      delivered_at: null,
+      last_delivery_error: null,
+    };
+  }
+  return {
+    delivery_status: "failed",
+    delivery_attempts: previousAttempts + 1,
+    delivered_at: null,
+    last_delivery_error: "webhook_failed",
+  };
+}
+
+/**
+ * Emails the studio about a new consultation request through Resend. Skipped unless
+ * RESEND_API_KEY, BOOKING_ALERT_TO and BOOKING_ALERT_FROM are all set. The sender must be a
+ * verified Resend domain.
+ */
+export async function sendBookingAlert(
+  payload: BookingPayload,
+  env: { apiKey?: string; to?: string; from?: string },
+  fetcher: typeof fetch = fetch,
+): Promise<"sent" | "not_configured" | "failed"> {
+  if (!env.apiKey || !env.to || !env.from) return "not_configured";
+  const lines = [
+    `Name: ${payload.contact.name}`,
+    `Email: ${payload.contact.email}`,
+    `Phone: ${payload.contact.phone}`,
+    `Service: ${payload.service.label}`,
+    `Preferred contact: ${payload.contact.preferredContact}`,
+    `Best time: ${payload.contact.bestTime ?? "-"}`,
+    `City: ${payload.contact.city ?? "-"}`,
+    `Message: ${payload.message}`,
+  ];
+  try {
+    const response = await fetcher("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.apiKey}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        from: env.from,
+        to: [env.to],
+        reply_to: payload.contact.email,
+        subject: `New consultation request: ${payload.contact.name}`,
+        text: lines.join("\n"),
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    return response.ok ? "sent" : "failed";
+  } catch {
+    return "failed";
+  }
+}

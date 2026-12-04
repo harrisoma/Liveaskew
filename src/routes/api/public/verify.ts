@@ -9,6 +9,18 @@ type Body = {
 
 const PREVIEW_CODE = "000000";
 
+// Each send costs an email or SMS. Limit per destination (stops one number being flooded)
+// and per IP (stops one client spraying many numbers). In-memory, so per instance.
+const sendWindows = new Map<string, { count: number; end: number }>();
+function sendAllowed(key: string, limit: number, windowMs: number, now = Date.now()) {
+  for (const [k, v] of sendWindows) if (v.end <= now) sendWindows.delete(k);
+  const window = sendWindows.get(key) ?? { count: 0, end: now + windowMs };
+  if (window.count >= limit || sendWindows.size >= 10_000) return false;
+  window.count++;
+  sendWindows.set(key, window);
+  return true;
+}
+
 async function authClient() {
   const { createClient } = await import("@supabase/supabase-js");
   return createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
@@ -40,6 +52,18 @@ export const Route = createFileRoute("/api/public/verify")({
         }
 
         if (action === "send") {
+          const ip =
+            request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+          const destinationKey = `dest:${channel}:${destination.toLowerCase()}`;
+          if (
+            !sendAllowed(destinationKey, 5, 15 * 60_000) ||
+            !sendAllowed(`ip:${ip}`, 20, 60 * 60_000)
+          ) {
+            return Response.json(
+              { error: "rate_limited" },
+              { status: 429, headers: { "Retry-After": "900" } },
+            );
+          }
           if (!live) return Response.json({ ok: true, preview: true, hint: PREVIEW_CODE });
           const supabase = await authClient();
           const { error } =

@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/guides",
       "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/booking",
+      "schedule": "*/15 * * * *"
     }
   ]
 }
