@@ -13,6 +13,13 @@ const FIELD_LABELS: Record<string, string> = {
   message: "what you need",
 };
 
+/** Booknz is the booking engine for 1-on-1 styling and business consulting. */
+const BOOKNZ_URL = import.meta.env.VITE_BOOKNZ_URL as string | undefined;
+const BOOKNZ_SERVICE: Partial<Record<ServiceId, string>> = {
+  styling: "Personal styling",
+  consulting: "Business consulting",
+};
+
 export function BookPage() {
   const [service, setService] = useState<ServiceId>("styling");
   const [focus, setFocus] = useState("");
@@ -94,6 +101,13 @@ export function BookPage() {
                   Back to home
                 </a>
               </div>
+            ) : BOOKNZ_URL && BOOKNZ_SERVICE[service] ? (
+              <iframe
+                key={service}
+                title="Book a consultation"
+                src={`${BOOKNZ_URL}?service=${encodeURIComponent(BOOKNZ_SERVICE[service])}`}
+                className="min-h-[900px] w-full border-0"
+              />
             ) : (
               <form onSubmit={submit} className="grid gap-5" noValidate={false}>
                 <div className="la-honeypot" aria-hidden>

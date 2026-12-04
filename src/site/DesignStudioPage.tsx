@@ -15,7 +15,7 @@ import fitting from "@/assets/site/studio/fitting.webp";
 import { SiteFrame } from "./chrome";
 import { OFFERS } from "./offers";
 import { StudioCheckoutButton } from "./StudioCheckout";
-import { BookingBand, Eyebrow } from "./ui";
+import { Eyebrow } from "./ui";
 
 const STUDIO = OFFERS.find((offer) => offer.id === "design-studio")!;
 
@@ -430,12 +430,6 @@ export function DesignStudioPage() {
           </ul>
         </div>
       </section>
-
-      <BookingBand
-        title="Have something in mind?"
-        text="Tell us about your project, whether it's a capsule, a uniform or a product line, and we'll set up a design consultation."
-        service="design-studio"
-      />
     </SiteFrame>
   );
 }
