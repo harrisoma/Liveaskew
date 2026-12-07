@@ -50,7 +50,7 @@ function PrivacyPage() {
             Cannot sign in?{" "}
             <a
               className="underline"
-              href="mailto:hello@liveaskew.co?subject=Delete%20my%20LiveAskew%20account"
+              href="mailto:sales@liveaskew.com?subject=Delete%20my%20LiveAskew%20account"
             >
               Request deletion by email
             </a>{" "}
