@@ -12,7 +12,7 @@ export const NAV = [
 
 export type NavHref = (typeof NAV)[number]["href"] | "/book" | "/privacy" | "/start";
 
-export const CONTACT_EMAIL = "hello@liveaskew.co";
+export const CONTACT_EMAIL = "sales@liveaskew.com";
 
 function Wordmark() {
   return (

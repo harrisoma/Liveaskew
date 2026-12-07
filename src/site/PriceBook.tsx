@@ -109,7 +109,7 @@ export function PriceBook() {
               <a
                 href={
                   plan.inquiry
-                    ? "mailto:hello@liveaskew.co?subject=Private%20Atelier%20inquiry"
+                    ? "mailto:sales@liveaskew.com?subject=Private%20Atelier%20inquiry"
                     : "/app"
                 }
                 className="glass-btn mt-8"
