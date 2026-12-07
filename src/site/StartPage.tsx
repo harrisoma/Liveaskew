@@ -19,7 +19,7 @@ export function StartPage() {
               Where would you like to start?
             </h1>
             <p className="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-black/70">
-              Four ways to work with LiveAskew: for you, for your business, or for the things your
+              Four ways to work with Live Askew: for you, for your business, or for the things your
               brand makes. Start with one and add the rest later.
             </p>
           </div>

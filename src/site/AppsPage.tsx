@@ -86,7 +86,7 @@ export function AppsPage() {
       <BeeSalesChat open={meetBeeOpen} onClose={() => setMeetBeeOpen(false)} />
       <div className="miami-home">
         <PageHero
-          eyebrow="The LiveAskew styling app"
+          eyebrow="The Live Askew styling app"
           title={
             <>
               Your stylist,
@@ -97,7 +97,7 @@ export function AppsPage() {
           intro={
             <>
               <p>
-                Meet Bee, the AI stylist inside the LiveAskew app. Turn the clothes you own into
+                Meet Bee, the AI stylist inside the Live Askew app. Turn the clothes you own into
                 outfits for your body, your plans and your personal style. Honey, Buzz and The Hive
                 are built in.
               </p>
@@ -120,7 +120,7 @@ export function AppsPage() {
               </button>
             </>
           }
-          aside={<Phone src={shotToday} alt="The LiveAskew app's Today screen" />}
+          aside={<Phone src={shotToday} alt="The Live Askew app's Today screen" />}
         />
 
         <nav className="lac-jump" aria-label="On this page">
@@ -260,7 +260,7 @@ export function AppsPage() {
             <p className="mt-4 text-[1.0625rem] text-black/65">
               14 days free without a card. Choose a membership when you're ready.{" "}
               <a href="/pricing" className="font-semibold text-black underline underline-offset-4">
-                See all LiveAskew pricing
+                See all Live Askew pricing
               </a>
               .
             </p>
@@ -302,7 +302,7 @@ export function AppsPage() {
       </div>
       <BookingBand
         title="Want a stylist, not just an app?"
-        text="Book a consultation with a LiveAskew stylist. Your looks carry straight into Bee."
+        text="Book a consultation with a Live Askew stylist. Your looks carry straight into Bee."
         service="styling"
       />
     </SiteFrame>

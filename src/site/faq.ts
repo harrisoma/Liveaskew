@@ -1,6 +1,6 @@
 /**
  * Questions people actually type into Google (and ask AI assistants) about a styling app.
- * Shown on the website and published as FAQ structured data. Written in the LiveAskew voice
+ * Shown on the website and published as FAQ structured data. Written in the Live Askew voice
  * (docs/VOICE.md), and only claims what is live today.
  */
 import { TIERS } from "@/mobile/lib/tiers";
@@ -25,15 +25,15 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Never. When Bee shows a look on your photo, there's no slimming, smoothing or reshaping. Clothes should fit you, not the other way round. It works for every size, shape, age and style, including modest and heritage dressing.",
   },
   {
-    q: "Who is LiveAskew for?",
-    a: "LiveAskew is based in Miami and made for women of every age, body and personal style. From dresses and shirts to tailoring, streetwear and modest looks, Bee starts with your preferences and the life you lead.",
+    q: "Who is Live Askew for?",
+    a: "Live Askew is based in Miami and made for women of every age, body and personal style. From dresses and shirts to tailoring, streetwear and modest looks, Bee starts with your preferences and the life you lead.",
   },
   {
     q: "Can I schedule my outfit posts to Instagram and other socials?",
     a: "Yes. Buzz writes a caption in your voice and posts your look to Instagram, Facebook, LinkedIn, X or Threads at the time you choose, and it shows up on your Honey calendar too.",
   },
   {
-    q: "How much does LiveAskew cost?",
+    q: "How much does Live Askew cost?",
     a: `Try Bee for 14 days without entering payment details. Paid memberships are optional; Silver is $${silver} a month. If you subscribe, checkout shows the first charge date and your membership renews monthly until cancelled. Manage or cancel it in You → Membership → Change or cancel membership. The Private Atelier, with a real human stylist, is priced with you after a chat.`,
   },
   {

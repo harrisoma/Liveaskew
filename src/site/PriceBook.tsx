@@ -52,7 +52,7 @@ export function PriceBook() {
         {comparison}
         <div id="membership-book" className="price-book scroll-mt-36">
           <button type="button" className="book-cover" onClick={() => setOpen(true)}>
-            <span className="book-cover-kicker">LiveAskew</span>
+            <span className="book-cover-kicker">Live Askew</span>
             <span className="book-cover-title">
               14 Day
               <br />

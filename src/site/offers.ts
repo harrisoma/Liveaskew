@@ -1,6 +1,6 @@
 import { TIERS } from "@/mobile/lib/tiers";
 
-/** The four ways in to LiveAskew. Shared by the Get Started funnel and the Pricing page. */
+/** The four ways in to Live Askew. Shared by the Get Started funnel and the Pricing page. */
 export type OfferId = "app" | "styling" | "consulting" | "design-studio";
 
 export type Offer = {
@@ -41,7 +41,7 @@ export const OFFERS: Offer[] = [
     id: "styling",
     name: "1-on-1 Professional Styling",
     forWho: "For you, with a stylist",
-    summary: "Work directly with a LiveAskew stylist on your wardrobe, your image and your events.",
+    summary: "Work directly with a Live Askew stylist on your wardrobe, your image and your events.",
     price: "By consultation",
     priceNote: "priced to your goals after a first conversation",
     cta: "Book a styling consultation",
