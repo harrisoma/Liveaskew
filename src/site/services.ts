@@ -2,7 +2,6 @@
 export const SERVICES = [
   { id: "styling", label: "Professional styling" },
   { id: "consulting", label: "Business consulting" },
-  { id: "design-studio", label: "Design Studio" },
   { id: "app", label: "The Bee app" },
   { id: "other", label: "Something else" },
 ] as const;

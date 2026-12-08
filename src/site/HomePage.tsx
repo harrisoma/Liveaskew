@@ -71,7 +71,7 @@ export function HomePage() {
       {/* Hero */}
       <section className="lac-hero px-5 pt-36 md:px-8 md:pt-40" aria-labelledby="home-title">
         <p className="lac-hero-word" aria-hidden>
-          LIVEASKEW
+          LIVE ASKEW
         </p>
         <div className="relative mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.6fr)] lg:items-end">
           <div className="order-2 pb-4 lg:order-1 lg:pb-56">
@@ -139,7 +139,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Professional styling"
             title="A stylist who works with your body, your life and your wardrobe."
-            intro="LiveAskew starts with real styling. Every session is built on our Fit · Feel · Fabric method, so your clothes work for you."
+            intro="Live Askew starts with real styling. Every session is built on our Fit · Feel · Fabric method, so your clothes work for you."
           />
           <ItemGrid
             items={[
@@ -193,7 +193,7 @@ export function HomePage() {
                 Your stylist in your pocket.
               </h2>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-black/75">
-                Our styling app puts the LiveAskew method in your hand. Try it free for 14 days. No
+                Our styling app puts the Live Askew method in your hand. Try it free for 14 days. No
                 card needed.
               </p>
             </div>

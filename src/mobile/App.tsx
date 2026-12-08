@@ -2311,7 +2311,7 @@ function Profile({
       <NeoButton className="mt-3" onClick={onPrivacy}>
         Privacy policy
       </NeoButton>
-      <a className="mt-3 block text-sm underline" href="mailto:hello@liveaskew.co">
+      <a className="mt-3 block text-sm underline" href="mailto:sales@liveaskew.com">
         Contact LiveAskew support
       </a>
       <NeoButton className="mt-3" onClick={onReset}>

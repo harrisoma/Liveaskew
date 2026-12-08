@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { isStudioSubscription } from "@/lib/studio-checkout.server";
+import { studioMembershipRow } from "@/lib/studio-membership.server";
 import type Stripe from "stripe";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { type StripeEnv, createStripeClient, verifyWebhook } from "@/lib/stripe.server";
@@ -21,8 +22,15 @@ function invoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
 }
 
 async function upsertSubscription(subscription: Stripe.Subscription, env: StripeEnv) {
-  // Design Studio memberships are sold to businesses on the website, not tied to a Bee account.
-  if (isStudioSubscription(subscription.metadata)) return;
+  // Design Studio memberships are sold to businesses on the website, not tied to a Bee account,
+  // so they are recorded in their own table and never touch Bee entitlements.
+  if (isStudioSubscription(subscription.metadata)) {
+    const { error } = await getSupabase()
+      .from("studio_memberships")
+      .upsert(studioMembershipRow(subscription, env), { onConflict: "stripe_subscription_id" });
+    if (error) throw new Error(`studio membership upsert failed: ${error.message}`);
+    return;
+  }
   const userId = subscription.metadata?.userId;
   if (!userId) {
     console.error("No userId in subscription metadata", subscription.id);
@@ -107,11 +115,23 @@ async function markCanceled(subscription: Stripe.Subscription, env: StripeEnv) {
     })
     .eq("stripe_subscription_id", subscription.id)
     .eq("environment", env);
+  await getSupabase()
+    .from("studio_memberships")
+    .update({ status: "canceled", updated_at: new Date().toISOString() })
+    .eq("stripe_subscription_id", subscription.id)
+    .eq("environment", env);
 }
 
 async function handlePaymentFailed(invoice: Stripe.Invoice, env: StripeEnv) {
   const subscriptionId = invoiceSubscriptionId(invoice);
   if (!subscriptionId) return;
+
+  // Design Studio invoices: record the failure on the studio row. Its dunning stays in Stripe.
+  await getSupabase()
+    .from("studio_memberships")
+    .update({ status: "past_due", updated_at: new Date().toISOString() })
+    .eq("stripe_subscription_id", subscriptionId)
+    .eq("environment", env);
 
   // Increment dunning counter on our row, then pause collection after 3 failures.
   const { data: row } = await getSupabase()

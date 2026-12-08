@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import "./company.css";
 
-/** Top-level pages of the LiveAskew company site. */
+/** Top-level pages of the Live Askew company site. */
 export const NAV = [
   { href: "/", label: "Home", short: "Home" },
   { href: "/apps", label: "Apps", short: "Apps" },
@@ -12,23 +12,23 @@ export const NAV = [
 
 export type NavHref = (typeof NAV)[number]["href"] | "/book" | "/privacy" | "/start";
 
-export const CONTACT_EMAIL = "hello@liveaskew.co";
+export const CONTACT_EMAIL = "sales@liveaskew.com";
 
 function Wordmark() {
   return (
-    <a href="/" className="flex min-h-11 items-center gap-3" aria-label="LiveAskew home">
+    <a href="/" className="flex min-h-11 items-center gap-3" aria-label="Live Askew home">
       <img
         src="/liveaskew-signature.png"
         alt=""
         className="h-11 w-auto"
         style={{ aspectRatio: "866 / 1610" }}
       />
-      <span className="text-[0.95rem] font-semibold tracking-[0.28em]">LIVEASKEW</span>
+      <span className="text-[0.95rem] font-semibold tracking-[0.28em]">LIVE ASKEW</span>
     </a>
   );
 }
 
-/** The LiveAskew company site: floating glass nav, page, footer. */
+/** The Live Askew company site: floating glass nav, page, footer. */
 export function SiteFrame({ current, children }: { current: NavHref; children: ReactNode }) {
   return (
     <div className="la-site la-company min-h-screen">
@@ -90,7 +90,7 @@ export function SiteFooter() {
               Get Started
             </a>
           </div>
-          <nav aria-label="Explore LiveAskew">
+          <nav aria-label="Explore Live Askew">
             <h2 className="font-semibold text-black">Explore</h2>
             <ul className="mt-3 space-y-1 text-black/70">
               {NAV.map((link) => (
@@ -153,7 +153,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-9 border-t border-black/10 pt-6 text-xs leading-relaxed text-black/60">
           <p>
-            © {new Date().getFullYear()} LiveAskew. Clothes follow your body. We never alter it.
+            © {new Date().getFullYear()} Live Askew. Clothes follow your body. We never alter it.
           </p>
           <p className="mt-3 max-w-3xl">
             Bee is a styling companion, not medical, legal, or mental-health advice. In the US, if

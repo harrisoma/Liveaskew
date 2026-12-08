@@ -772,11 +772,17 @@ export type Database = {
           budget_range: string | null;
           city: string | null;
           created_at: string;
+          delivered_at: string | null;
+          delivery_attempts: number;
+          delivery_status: string | null;
           email: string;
           full_name: string;
           id: string;
+          last_delivery_error: string | null;
+          payload: Json | null;
           phone: string;
           preferred_contact: string;
+          service_id: string | null;
           what_she_needs: string;
         };
         Insert: {
@@ -784,11 +790,17 @@ export type Database = {
           budget_range?: string | null;
           city?: string | null;
           created_at?: string;
+          delivered_at?: string | null;
+          delivery_attempts?: number;
+          delivery_status?: string | null;
           email: string;
           full_name: string;
           id?: string;
+          last_delivery_error?: string | null;
+          payload?: Json | null;
           phone: string;
           preferred_contact: string;
+          service_id?: string | null;
           what_she_needs: string;
         };
         Update: {
@@ -796,11 +808,17 @@ export type Database = {
           budget_range?: string | null;
           city?: string | null;
           created_at?: string;
+          delivered_at?: string | null;
+          delivery_attempts?: number;
+          delivery_status?: string | null;
           email?: string;
           full_name?: string;
           id?: string;
+          last_delivery_error?: string | null;
+          payload?: Json | null;
           phone?: string;
           preferred_contact?: string;
+          service_id?: string | null;
           what_she_needs?: string;
         };
         Relationships: [];
@@ -1108,6 +1126,45 @@ export type Database = {
           pillar_weights?: Json | null;
           updated_at?: string;
           user_id?: string;
+        };
+        Relationships: [];
+      };
+      studio_memberships: {
+        Row: {
+          client: string;
+          created_at: string;
+          current_period_end: string | null;
+          cancel_at_period_end: boolean;
+          environment: string;
+          price_id: string | null;
+          status: string;
+          stripe_customer_id: string;
+          stripe_subscription_id: string;
+          updated_at: string;
+        };
+        Insert: {
+          client?: string;
+          created_at?: string;
+          current_period_end?: string | null;
+          cancel_at_period_end?: boolean;
+          environment: string;
+          price_id?: string | null;
+          status: string;
+          stripe_customer_id: string;
+          stripe_subscription_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          client?: string;
+          created_at?: string;
+          current_period_end?: string | null;
+          cancel_at_period_end?: boolean;
+          environment?: string;
+          price_id?: string | null;
+          status?: string;
+          stripe_customer_id?: string;
+          stripe_subscription_id?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };

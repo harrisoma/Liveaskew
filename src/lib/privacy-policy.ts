@@ -82,7 +82,7 @@ export const PRIVACY_SECTIONS: { title: string; paragraphs: string[] }[] = [
     paragraphs: [
       "Delete your account in Settings → Delete account. After confirmation, we cancel linked Stripe subscriptions, remove account photos, then delete your account and associated profile, looks, calendar, Hive messages and social connections. Groups you own and their conversations are also removed. If a step fails, your account remains so you can retry; earlier cleanup steps may already have completed. Copies on the current device are cleared after successful deletion. Other devices may retain offline copies until you sign out or clear their app data.",
       "Turn notifications off in You, disconnect social accounts in Buzz, and delete your own Hive messages from the message menu.",
-      "To request deletion outside the app, use the Delete your LiveAskew account section at https://www.liveaskew.com/privacy#delete-account, or email hello@liveaskew.co from your account email. We verify ownership before acting; never send a password. Financial records required for accounting may remain with the payment processor. Published social posts must be removed on their respective networks.",
+      "To request deletion outside the app, use the Delete your LiveAskew account section at https://www.liveaskew.com/privacy#delete-account, or email sales@liveaskew.com from your account email. We verify ownership before acting; never send a password. Financial records required for accounting may remain with the payment processor. Published social posts must be removed on their respective networks.",
     ],
   },
   {

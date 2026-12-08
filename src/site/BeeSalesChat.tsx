@@ -10,7 +10,7 @@ export function BeeSalesChat({ open, onClose }: { open: boolean; onClose: () => 
     {
       role: "assistant",
       content:
-        "Hi, I’m Bee, your AI stylist inside LiveAskew. I can explain how styling works and walk you through getting started: sign in, share your style, and build your first Style Guide. What would you like to know?",
+        "Hi, I’m Bee, your AI stylist inside Live Askew. I can explain how styling works and walk you through getting started: sign in, share your style, and build your first Style Guide. What would you like to know?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -84,7 +84,7 @@ export function BeeSalesChat({ open, onClose }: { open: boolean; onClose: () => 
     >
       <div className="flex items-center justify-between gap-4 border-b border-black/10 p-5">
         <div>
-          <p className="kicker">LiveAskew</p>
+          <p className="kicker">Live Askew</p>
           <h2 id="bee-sales-title" className="text-2xl font-semibold">
             Meet Bee
           </h2>
@@ -151,7 +151,7 @@ export function BeeSalesChat({ open, onClose }: { open: boolean; onClose: () => 
           className="flex gap-2"
         >
           <label htmlFor="bee-sales-message" className="sr-only">
-            Ask Bee about LiveAskew
+            Ask Bee about Live Askew
           </label>
           <input
             id="bee-sales-message"

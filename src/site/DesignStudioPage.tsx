@@ -15,7 +15,7 @@ import fitting from "@/assets/site/studio/fitting.webp";
 import { SiteFrame } from "./chrome";
 import { OFFERS } from "./offers";
 import { StudioCheckoutButton } from "./StudioCheckout";
-import { BookingBand, Eyebrow } from "./ui";
+import { Eyebrow } from "./ui";
 
 const STUDIO = OFFERS.find((offer) => offer.id === "design-studio")!;
 
@@ -196,9 +196,6 @@ export function DesignStudioPage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#process" className="la-btn la-btn-dark">
                 Explore the process <ArrowDown size={18} aria-hidden />
-              </a>
-              <a href="/book?service=design-studio" className="la-btn lac-btn-outline">
-                Start a design project
               </a>
             </div>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Studio at a glance">
@@ -433,12 +430,6 @@ export function DesignStudioPage() {
           </ul>
         </div>
       </section>
-
-      <BookingBand
-        title="Have something in mind?"
-        text="Tell us about your project, whether it's a capsule, a uniform or a product line, and we'll set up a design consultation."
-        service="design-studio"
-      />
     </SiteFrame>
   );
 }

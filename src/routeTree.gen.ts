@@ -38,6 +38,7 @@ import { Route as ApiBuzzConnectRouteImport } from './routes/api/buzz/connect'
 import { Route as ApiBuzzConnectionsRouteImport } from './routes/api/buzz/connections'
 import { Route as ApiBuzzFinishRouteImport } from './routes/api/buzz/finish'
 import { Route as ApiBuzzPublishRouteImport } from './routes/api/buzz/publish'
+import { Route as ApiCronBookingRouteImport } from './routes/api/cron/booking'
 import { Route as ApiCronBuzzRouteImport } from './routes/api/cron/buzz'
 import { Route as ApiCronGuidesRouteImport } from './routes/api/cron/guides'
 import { Route as ApiCronPushRouteImport } from './routes/api/cron/push'
@@ -213,6 +214,11 @@ const ApiBuzzPublishRoute = ApiBuzzPublishRouteImport.update({
   path: '/api/buzz/publish',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCronBookingRoute = ApiCronBookingRouteImport.update({
+  id: '/api/cron/booking',
+  path: '/api/cron/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronBuzzRoute = ApiCronBuzzRouteImport.update({
   id: '/api/cron/buzz',
   path: '/api/cron/buzz',
@@ -384,6 +390,7 @@ export interface FileRoutesByFullPath {
   '/api/buzz/connections': typeof ApiBuzzConnectionsRoute
   '/api/buzz/finish': typeof ApiBuzzFinishRoute
   '/api/buzz/publish': typeof ApiBuzzPublishRoute
+  '/api/cron/booking': typeof ApiCronBookingRoute
   '/api/cron/buzz': typeof ApiCronBuzzRoute
   '/api/cron/guides': typeof ApiCronGuidesRoute
   '/api/cron/push': typeof ApiCronPushRoute
@@ -442,6 +449,7 @@ export interface FileRoutesByTo {
   '/api/buzz/connections': typeof ApiBuzzConnectionsRoute
   '/api/buzz/finish': typeof ApiBuzzFinishRoute
   '/api/buzz/publish': typeof ApiBuzzPublishRoute
+  '/api/cron/booking': typeof ApiCronBookingRoute
   '/api/cron/buzz': typeof ApiCronBuzzRoute
   '/api/cron/guides': typeof ApiCronGuidesRoute
   '/api/cron/push': typeof ApiCronPushRoute
@@ -501,6 +509,7 @@ export interface FileRoutesById {
   '/api/buzz/connections': typeof ApiBuzzConnectionsRoute
   '/api/buzz/finish': typeof ApiBuzzFinishRoute
   '/api/buzz/publish': typeof ApiBuzzPublishRoute
+  '/api/cron/booking': typeof ApiCronBookingRoute
   '/api/cron/buzz': typeof ApiCronBuzzRoute
   '/api/cron/guides': typeof ApiCronGuidesRoute
   '/api/cron/push': typeof ApiCronPushRoute
@@ -561,6 +570,7 @@ export interface FileRouteTypes {
     | '/api/buzz/connections'
     | '/api/buzz/finish'
     | '/api/buzz/publish'
+    | '/api/cron/booking'
     | '/api/cron/buzz'
     | '/api/cron/guides'
     | '/api/cron/push'
@@ -619,6 +629,7 @@ export interface FileRouteTypes {
     | '/api/buzz/connections'
     | '/api/buzz/finish'
     | '/api/buzz/publish'
+    | '/api/cron/booking'
     | '/api/cron/buzz'
     | '/api/cron/guides'
     | '/api/cron/push'
@@ -677,6 +688,7 @@ export interface FileRouteTypes {
     | '/api/buzz/connections'
     | '/api/buzz/finish'
     | '/api/buzz/publish'
+    | '/api/cron/booking'
     | '/api/cron/buzz'
     | '/api/cron/guides'
     | '/api/cron/push'
@@ -736,6 +748,7 @@ export interface RootRouteChildren {
   ApiBuzzConnectionsRoute: typeof ApiBuzzConnectionsRoute
   ApiBuzzFinishRoute: typeof ApiBuzzFinishRoute
   ApiBuzzPublishRoute: typeof ApiBuzzPublishRoute
+  ApiCronBookingRoute: typeof ApiCronBookingRoute
   ApiCronBuzzRoute: typeof ApiCronBuzzRoute
   ApiCronGuidesRoute: typeof ApiCronGuidesRoute
   ApiCronPushRoute: typeof ApiCronPushRoute
@@ -964,6 +977,13 @@ declare module '@tanstack/react-router' {
       path: '/api/buzz/publish'
       fullPath: '/api/buzz/publish'
       preLoaderRoute: typeof ApiBuzzPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/booking': {
+      id: '/api/cron/booking'
+      path: '/api/cron/booking'
+      fullPath: '/api/cron/booking'
+      preLoaderRoute: typeof ApiCronBookingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cron/buzz': {
@@ -1220,6 +1240,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBuzzConnectionsRoute: ApiBuzzConnectionsRoute,
   ApiBuzzFinishRoute: ApiBuzzFinishRoute,
   ApiBuzzPublishRoute: ApiBuzzPublishRoute,
+  ApiCronBookingRoute: ApiCronBookingRoute,
   ApiCronBuzzRoute: ApiCronBuzzRoute,
   ApiCronGuidesRoute: ApiCronGuidesRoute,
   ApiCronPushRoute: ApiCronPushRoute,

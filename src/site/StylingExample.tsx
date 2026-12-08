@@ -17,7 +17,7 @@ export function StylingExample() {
         </h3>
         <p className="mt-3 max-w-2xl leading-relaxed text-black/70">
           A conversation with Bee brings it all together. Here is how styling works inside
-          LiveAskew.
+          Live Askew.
         </p>
         <ol className="styling-example-steps mt-6">
           <li className="rounded-2xl border border-black/10 bg-white/60 p-5">
